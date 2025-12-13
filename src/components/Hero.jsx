@@ -84,25 +84,23 @@ export default function Salon() {
   ];
 
   return (
-    <div
-      className="min-h-screen flex flex-col font-sans transition-opacity duration-1000">
-
+    <div>
       {/* Header (Fixed) */}
       <header className="fixed top-0 left-0 w-full z-40 bg-[#ae827a]/50 backdrop-blur shadow">
         <nav className="flex items-center justify-between px-2 py-4">
           {/* Logo */}
-          <div className="flex flex-col md:flex-row items-center gap-2">
+          <div className="flex items-center gap-2">
             <img src={logo} alt="Logo" className="w-12 h-12 rounded-full" />
-            <h1 className="text-2xl font-extralight mask-b-from-neutral-500 ">
+            <h1 className="text-2xl font-extralight">
               <span className="block ">Pati</span>
             </h1>
-            <span className="text-black  text-2xl font-extralight mask-b-from-neutral-500">
+            <span className="text-black  text-2xl font-extralight">
               Glow
             </span>
           </div>
 
           {/* Contact Info */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-10 sm:gap-8 text-center w-full max-w-4xl text-black text-2xl font-extralight">
+          <div className="hidden md:flex items-center justify-center gap-8 text-center w-full max-w-4xl text-black text-2xl font-extralight">
             {contacts.map((c, i) => (
               <div
                 key={i}
@@ -118,7 +116,7 @@ export default function Salon() {
           </div>
 
           {/* Desktop меню */}
-          <ul className="hidden md:flex space-x-8 text-lg text-black items-center font-extralight mask-b-from-neutral-500">
+          <ul className="hidden md:flex space-x-8 text-lg text-black items-center font-extralight">
             {menuItems.map((item) => (
               <li
                 key={item.name}
@@ -137,11 +135,12 @@ export default function Salon() {
           >
             {menuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
+          
         </nav>
 
         {/* Mobile Dropdown */}
         {menuOpen && (
-          <div className="md:hidden  bg-[#ae827a]/50 backdrop-blur-sm shadow-md text-black items-center font-extralight mask-b-from-neutral-500 px-6 py-4">
+          <div className="md:hidden bg-[#ae827a]/50 text-black items-center font-extralight px-6 py-4">
             <ul className="flex flex-col gap-3 text-base">
               {menuItems.map((item) => (
                 <li key={item.name} onClick={() => setMenuOpen(false)}>
@@ -277,7 +276,7 @@ export default function Salon() {
           CONTACT US
         </h3>
 
-        <div className="mt-12 flex justify-center gap-10 sm:gap-16">
+        <div className="md:mt-12 flex flex-col md:flex-row sm:flex-row justify-center items-center gap-12">
           {contacts.map((c, i) => (
             <div
               key={i}
